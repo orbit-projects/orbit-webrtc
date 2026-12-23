@@ -337,7 +337,7 @@ class WebRTCServer:
             from aiortc import RTCPeerConnection, RTCSessionDescription
 
             connection = RTCPeerConnection(configuration=self._rtc_configuration)
-            peer = PeerSession(secrets.token_urlsafe(18), connection)
+            peer = PeerSession(id=secrets.token_urlsafe(18), connection=connection)
             async with self._lock:
                 if self._stopping:
                     await connection.close()
