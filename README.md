@@ -70,5 +70,6 @@ See [architecture](docs/architecture/overview.md), [operations](docs/operations/
 This package is alpha. Validate browsers, codec negotiation, TURN/TLS, UDP reachability,
 ingress timeouts, connection drain, and load in the target environment before release. It does not
 implement an SFU, recording, transcoding, room coordination, or cross-instance signaling.
+The package supports Python 3.11 through 3.14; review the [changelog](CHANGELOG.md) when upgrading.
 
 Licensed under Apache-2.0.
