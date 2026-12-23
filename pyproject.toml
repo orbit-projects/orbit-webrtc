@@ -34,4 +34,5 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 python_version = "3.11"
 strict = true
 packages = ["orbit_webrtc"]
-follow_imports = "silent"
+follow_imports = "skip"
+follow_imports_for_stubs = true
