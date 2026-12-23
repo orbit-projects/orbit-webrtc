@@ -14,7 +14,7 @@ dependencies = ["aiortc>=1.15,<2", "websockets>=15,<18"]
 classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Typing :: Typed"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2", "ruff>=0.8,<1", "mypy>=1.13,<2", "build>=1.2,<2"]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2", "ruff>=0.8,<1", "mypy>=1.13,<2", "build>=1.2,<2", "pip-audit>=2.7,<3"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/orbit_webrtc"]
@@ -35,3 +35,8 @@ python_version = "3.11"
 strict = true
 packages = ["orbit_webrtc"]
 follow_imports = "silent"
+follow_imports_for_stubs = true
+
+[[tool.mypy.overrides]]
+module = ["av", "av.*", "pyee", "pyee.*"]
+follow_imports = "skip"

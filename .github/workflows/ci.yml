@@ -27,4 +27,8 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: mypy
+      - name: Audit dependencies
+        run: |
+          python -m pip install --upgrade 'setuptools>=84.1.0'
+          python -m pip_audit --skip-editable --progress-spinner off
       - run: python -m build
