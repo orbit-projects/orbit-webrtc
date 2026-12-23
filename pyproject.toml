@@ -36,3 +36,7 @@ strict = true
 packages = ["orbit_webrtc"]
 follow_imports = "silent"
 follow_imports_for_stubs = true
+
+[[tool.mypy.overrides]]
+module = ["av", "av.*"]
+follow_imports = "skip"
