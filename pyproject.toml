@@ -38,5 +38,5 @@ follow_imports = "silent"
 follow_imports_for_stubs = true
 
 [[tool.mypy.overrides]]
-module = ["av", "av.*"]
+module = ["av", "av.*", "pyee", "pyee.*"]
 follow_imports = "skip"
