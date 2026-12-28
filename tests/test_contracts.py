@@ -51,12 +51,21 @@ def test_offer_parser_requires_exact_versioned_schema() -> None:
     assert server._decode_offer('{"v":1,"type":"offer","sdp":"v=0"}') == "v=0"
     for invalid in (
         '{"v":2,"type":"offer","sdp":"v=0"}',
+        '{"v":true,"type":"offer","sdp":"v=0"}',
+        '{"v":1.0,"type":"offer","sdp":"v=0"}',
         '{"v":1,"type":"answer","sdp":"v=0"}',
         '{"v":1,"type":"offer","sdp":"v=0","extra":true}',
         "not-json",
     ):
         with pytest.raises(ValueError):
             server._decode_offer(invalid)
+
+
+def test_close_message_requires_an_integer_version_and_exact_shape() -> None:
+    assert WebRTCServer._is_close_message({"v": 1, "type": "close"})
+    assert not WebRTCServer._is_close_message({"v": True, "type": "close"})
+    assert not WebRTCServer._is_close_message({"v": 1.0, "type": "close"})
+    assert not WebRTCServer._is_close_message({"v": 1, "type": "close", "extra": False})
 
 
 def test_offer_parser_rejects_duplicate_json_keys_and_excess_media_sections() -> None:

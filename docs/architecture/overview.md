@@ -7,6 +7,7 @@ peer connections.
 
 Version 1 is one server-side peer per signaling connection. It exchanges a complete SDP offer and
 answer after ICE gathering; trickle candidates, SFU routing, room membership, and distributed peer
-coordination are out of scope. Applications provide authorization and optional native aiortc
+coordination are out of scope. The version field must be the JSON integer `1`; booleans and decimal
+numbers are rejected. Applications provide authorization and optional native aiortc
 callbacks for tracks and data channels. Go's `orbit-webrtc-go` implements the same wire contract
 using Pion.
