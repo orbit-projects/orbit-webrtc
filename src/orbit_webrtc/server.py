@@ -374,7 +374,7 @@ class WebRTCServer:
                 except (json.JSONDecodeError, ValueError):
                     await websocket.close(code=1007, reason="invalid signaling JSON")
                     break
-                if message != {"v": 1, "type": "close"}:
+                if not self._is_close_message(message):
                     await websocket.close(code=1008, reason="unsupported signaling message")
                     break
                 break
@@ -409,7 +409,12 @@ class WebRTCServer:
         if not isinstance(message, dict) or set(message) != {"v", "type", "sdp"}:
             raise ValueError("offer must contain exactly v, type, and sdp")
         sdp = message["sdp"]
-        if message["v"] != 1 or message["type"] != "offer" or not isinstance(sdp, str):
+        if (
+            type(message["v"]) is not int
+            or message["v"] != 1
+            or message["type"] != "offer"
+            or not isinstance(sdp, str)
+        ):
             raise ValueError("signaling message is not a version 1 offer")
         if len(sdp.encode("utf-8")) > self.settings.max_sdp_bytes:
             raise ValueError("SDP exceeds configured limit")
@@ -419,6 +424,17 @@ class WebRTCServer:
         ):
             raise ValueError("SDP exceeds configured media section limit")
         return sdp
+
+    @staticmethod
+    def _is_close_message(message: object) -> bool:
+        """Accept only the exact version-1 close shape with an integer version field."""
+        return (
+            isinstance(message, dict)
+            and set(message) == {"v", "type"}
+            and type(message["v"]) is int
+            and message["v"] == 1
+            and message["type"] == "close"
+        )
 
     def _wire_callbacks(self, peer: PeerSession) -> None:
         connection = peer.connection
