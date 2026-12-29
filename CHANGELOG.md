@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Documentation
+
+- Remove workspace checkout instructions from the README.
+
 - Remove stale local test, lint, type-check, and build results from the development guide.
 - Require integer version fields in offer and close signaling messages, matching the Go protocol.
 

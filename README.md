@@ -13,10 +13,7 @@ management path.
 
 ## Install
 
-```sh
-# Run from the Orbit workspace root after checking out this repository.
-python -m pip install -e ./orbit-webrtc
-```
+Install this package from the package source configured for your application.
 
 ## Signaling contract
 
