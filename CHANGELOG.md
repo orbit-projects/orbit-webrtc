@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Remove stale local test, lint, type-check, and build results from the development guide.
 - Require integer version fields in offer and close signaling messages, matching the Go protocol.
 
 ## 0.1.0a1
